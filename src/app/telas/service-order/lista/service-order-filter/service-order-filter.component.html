@@ -1,0 +1,126 @@
+<div class="flex flex-column gap-3">
+  @if (open) {
+    <div class="div-filter">
+      <!-- Grupos de filtros -->
+      <p-accordion [multiple]="true" [activeIndex]="activeGroups" styleClass="service-order-filter-accordion">
+        @for (group of groups; track group.key) {
+          <p-accordionTab [header]="group.label | translate">
+            <div class="grid">
+              @for (field of group.fields; track field.key) {
+                <div class="col-3">
+                  <label class="expandable-list-filters-field-label">{{ field.label | translate }}</label>
+    
+                  @switch (field.kind) {
+                    @case ('text') {
+                      <div class="flex gap-1">
+                        <span class="filter-panel__operator w-8rem flex-none">
+                          <p-dropdown
+                            [options]="operators"
+                            optionValue="value"
+                            [(ngModel)]="values[field.key].operator"
+                            (ngModelChange)="changed()"
+                            appendTo="body"
+                            panelStyleClass="filter-panel__operator-panel"
+                            styleClass="w-full"
+                          >
+                            <ng-template pTemplate="selectedItem" let-item>{{ item.label | translate }}</ng-template>
+                            <ng-template pTemplate="item" let-item>{{ item.label | translate }}</ng-template>
+                          </p-dropdown>
+                        </span>
+                        <input
+                          pInputText
+                          class="filter-panel__input flex-1 min-w-0"
+                          [(ngModel)]="values[field.key].text"
+                          (ngModelChange)="changed()"
+                        />
+                        @if (values[field.key].operator === 'between') {
+                          <input
+                            pInputText
+                            class="filter-panel__input flex-1 min-w-0"
+                            [(ngModel)]="values[field.key].textTo"
+                            (ngModelChange)="changed()"
+                          />
+                        }
+                      </div>
+                    }
+                    @case ('multi') {
+                      <p-multiSelect
+                        [options]="field.options ?? []"
+                        optionValue="value"
+                        [(ngModel)]="values[field.key].options"
+                        (ngModelChange)="changed()"
+                        [showHeader]="false"
+                        appendTo="body"
+                        styleClass="w-full filter-panel__input service-order-filter-multi"
+                      >
+                        <ng-template pTemplate="item" let-item>{{ item.label | translate }}</ng-template>
+                        <ng-template pTemplate="selectedItems">
+                          @for (label of selectedLabels(field.options, values[field.key].options); track label; let last = $last) {
+                            {{ label | translate }}{{ last ? '' : ', ' }}
+                          }
+                        </ng-template>
+                      </p-multiSelect>
+                    }
+                    @case ('select') {
+                      <p-dropdown
+                        [options]="field.options ?? []"
+                        optionValue="value"
+                        [ngModel]="values[field.key].options.length ? values[field.key].options[0] : null"
+                        (ngModelChange)="values[field.key].options = $event ? [$event] : []; changed()"
+                        [showClear]="true"
+                        appendTo="body"
+                        styleClass="w-full filter-panel__input service-order-filter-select"
+                      >
+                        <ng-template pTemplate="selectedItem" let-item>{{ item.label | translate }}</ng-template>
+                        <ng-template pTemplate="item" let-item>{{ item.label | translate }}</ng-template>
+                      </p-dropdown>
+                    }
+                    @case ('date') {
+                      <p-calendar
+                        [(ngModel)]="values[field.key].dates"
+                        (ngModelChange)="changed()"
+                        selectionMode="range"
+                        dateFormat="dd/mm/yy"
+                        [showIcon]="true"
+                        iconDisplay="input"
+                        inputStyleClass="filter-panel__input w-full"
+                        [showButtonBar]="true"
+                        appendTo="body"
+                        styleClass="w-full service-order-filter-calendar"
+                      />
+                    }
+                  }
+                </div>
+              }
+            </div>
+          </p-accordionTab>
+        }
+      </p-accordion>
+    </div>
+  }
+
+  <!-- Filtros selecionados: um chip por campo (por opção, nos de escolha múltipla) -->
+  @if (filterChips.length) {
+    <div class="flex align-items-center flex-wrap gap-2 chips-container">
+      <span class="expandable-list-card-label m-0">{{ 'portal.generic.label.selected-filters' | translate }}</span>
+      @for (chip of filterChips; track chip.key) {
+        <p-chip [removable]="true" (onRemove)="removeFilter(chip)">
+          <span class="p-chip-text">
+            {{ chip.label | translate }} {{ chip.symbol }}
+            @for (value of chip.values; track $index; let last = $last) {
+              {{ chip.translateValues ? (value | translate) : value }}{{ last ? '' : ', ' }}
+            }
+          </span>
+        </p-chip>
+      }
+      <p-button
+        class="ml-auto"
+        [text]="true"
+        severity="danger"
+        size="small"
+        [label]="'portal.generic.label.clean-filters' | translate"
+        (onClick)="clearFilters()"
+      />
+    </div>
+  }
+</div>

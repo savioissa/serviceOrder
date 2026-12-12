@@ -1,0 +1,30 @@
+<fieldset class="move-object-border mt-2">
+  <legend class="move-object-legend">{{ 'portal.generic.label.equipment' | translate }}</legend>
+  <div class="grid grid-nogutter align-items-center">
+    <div class="col-2 pr-3">
+      <span class="tag-operation-status white-space-nowrap px-2" [ngClass]="operationStatusClass">
+        {{ operationStatusTag | translate }}
+      </span>
+    </div>
+    <div class="col-2 pr-3">
+      <div class="expandable-list-card-label m-0">{{ 'portal.generic.label.serial-number' | translate }}</div>
+      <div class="t-label-field ellipsis">{{ equipment.serialNumber }}</div>
+    </div>
+    <div class="col-2 pr-3">
+      <div class="expandable-list-card-label m-0">{{ 'portal.generic.label.heritage-number' | translate }}</div>
+      <div class="t-label-field ellipsis">{{ equipment.heritageNumber }}</div>
+    </div>
+    <div class="col-2 pr-3">
+      <div class="expandable-list-card-label m-0">{{ 'iclass.generic.label.description' | translate }}</div>
+      <div class="t-label-field ellipsis">{{ equipment.description }}</div>
+    </div>
+    <div class="col-2 pr-3">
+      <div class="expandable-list-card-label m-0">{{ 'iclass.modelhome.label.equipment' | translate }}</div>
+      <div class="t-label-field ellipsis">{{ equipment.name }}</div>
+    </div>
+    <div class="col-2">
+      <div class="expandable-list-card-label m-0">{{ 'iclass.modelhome.label.equipment-type' | translate }}</div>
+      <div class="t-label-field ellipsis">{{ equipmentType?.name ?? '--' }}</div>
+    </div>
+  </div>
+</fieldset>

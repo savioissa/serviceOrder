@@ -1,0 +1,29 @@
+/*
+ * Classes próprias só para a faixa do SLA: o styles.css não tem uma faixa lateral
+ * verde / amarela / vermelha / roxa. O resto do card usa apenas classes do styles.css.
+ */
+.service-order-card {
+  border-left-width: 6px;
+  border-left-style: solid;
+}
+
+.service-order-card-sla-green {
+  border-left-color: #22c55e;
+}
+
+.service-order-card-sla-yellow {
+  border-left-color: #eab308;
+}
+
+.service-order-card-sla-red {
+  border-left-color: #ef4444;
+}
+
+.service-order-card-sla-purple {
+  border-left-color: #a855f7;
+}
+
+/* Cor da divisória do cabeçalho do card (a forma vem de .custom-divider, do styles.css) */
+.service-order-card-divider {
+  border-top-color: #dfdfdf;
+}

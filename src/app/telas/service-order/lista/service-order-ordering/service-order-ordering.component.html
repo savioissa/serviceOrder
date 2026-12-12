@@ -1,0 +1,33 @@
+<div class="div-filter">
+  <label class="expandable-list-filters-field-label">{{ 'portal.generic.label.sort-by' | translate }}</label>
+  <div class="flex align-items-center gap-2">
+    <p-dropdown
+      [options]="availableFields"
+      optionValue="key"
+      [(ngModel)]="field"
+      [placeholder]="'portal.generic.placeholder.select' | translate"
+      appendTo="body"
+      styleClass="w-16rem"
+    >
+      <ng-template pTemplate="selectedItem" let-item>{{ item.label | translate }}</ng-template>
+      <ng-template pTemplate="item" let-item>{{ item.label | translate }}</ng-template>
+    </p-dropdown>
+    <p-dropdown
+      [options]="directions"
+      optionValue="value"
+      [(ngModel)]="direction"
+      appendTo="body"
+      styleClass="w-12rem"
+    >
+      <ng-template pTemplate="selectedItem" let-item>{{ item.label | translate }}</ng-template>
+      <ng-template pTemplate="item" let-item>{{ item.label | translate }}</ng-template>
+    </p-dropdown>
+    <p-button
+      icon="pi pi-plus"
+      [outlined]="true"
+      [label]="'portal.generic.button.add' | translate"
+      [disabled]="!field"
+      (onClick)="add()"
+    />
+  </div>
+</div>

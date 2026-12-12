@@ -1,0 +1,28 @@
+/* Cabeçalhos dos grupos cinza e compactos, como nos prints */
+:host ::ng-deep .service-order-filter-accordion .p-accordion-header .p-accordion-header-link {
+  background: #e5e7eb;
+  border-color: #e5e7eb;
+  padding: 0.5rem 1rem;
+  font-size: 13px;
+  font-weight: 400;
+  color: #1f2937;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+}
+
+:host ::ng-deep .service-order-filter-accordion .p-accordion-tab {
+  margin-bottom: 0.25rem;
+}
+
+/* Texto dos campos compacto, no tamanho de .filter-panel__input (styles.css) */
+:host ::ng-deep .filter-panel__operator .p-dropdown-label,
+:host ::ng-deep .service-order-filter-select .p-dropdown-label,
+:host ::ng-deep .service-order-filter-multi .p-multiselect-label {
+  font-size: 13px;
+}
+
+:host ::ng-deep .service-order-filter-select .p-dropdown-label,
+:host ::ng-deep .service-order-filter-multi .p-multiselect-label {
+  padding: 0 8px;
+  line-height: 30px;
+}

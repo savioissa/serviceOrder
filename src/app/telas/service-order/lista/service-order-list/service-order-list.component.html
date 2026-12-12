@@ -1,0 +1,134 @@
+<div class="flex flex-column min-h-full">
+  <!-- Cabeçalho fixo -->
+  <header class="page-header">
+    <h1 class="page-header__title">{{ 'portal.generic.label.service-orders' | translate }}</h1>
+    <div class="page-header__actions">
+      <p-button
+        class="header-btn"
+        icon="pi pi-plus"
+        [label]="'iclass.generic.label.new-feminine' | translate"
+        (onClick)="newServiceOrder()"
+      />
+      <p-button
+        class="header-btn"
+        [class.filter-toggle-active]="filterOpen"
+        icon="pi pi-filter"
+        severity="secondary"
+        [outlined]="true"
+        (onClick)="filterOpen = !filterOpen"
+      />
+      <p-button
+        class="header-btn"
+        [class.filter-toggle-active]="orderingOpen"
+        icon="pi pi-sort-amount-down"
+        severity="secondary"
+        [outlined]="true"
+        (onClick)="orderingOpen = !orderingOpen"
+      />
+      <p-button
+        class="header-btn"
+        icon="pi pi-refresh"
+        [label]="'portal.generic.button.refresh' | translate"
+        [disabled]="loading"
+        (onClick)="refresh()"
+      />
+    </div>
+  </header>
+
+  <div class="flex flex-column gap-3 px-4 py-3">
+    <!-- Painéis -->
+    <!-- Painel de filtro e chips de "Filtros selecionados" (os chips aparecem mesmo com o painel fechado) -->
+    @if (filterOpen || hasFilters) {
+      <app-service-order-filter [(values)]="editFilters" [open]="filterOpen" />
+    }
+    @if (orderingOpen) {
+      <app-service-order-ordering [(sorters)]="editSorters" />
+    }
+
+    <!-- Ordenadores aplicados -->
+    @if (editSorters.length) {
+      <div class="flex align-items-center flex-wrap gap-2 chips-container">
+        <span class="expandable-list-card-label m-0">{{ 'iclass.generic.label.applied-sorters' | translate }}</span>
+        @for (sorter of editSorters; track sorter.field) {
+          <p-chip [removable]="true" (onRemove)="removeSorter(sorter)">
+            <span class="p-chip-text flex align-items-center gap-1">
+              <i [class]="sorter.direction === 'asc' ? 'pi pi-sort-amount-up-alt' : 'pi pi-sort-amount-down'"></i>{{ sortLabel(sorter) | translate }}: {{ directionLabel(sorter) | translate }}</span>
+          </p-chip>
+        }
+        <p-button
+          class="ml-auto"
+          [text]="true"
+          severity="danger"
+          size="small"
+          [label]="'portal.generic.label.clear-sorting' | translate"
+          (onClick)="clearSorters()"
+        />
+      </div>
+    }
+
+    <!-- Cards -->
+    @if (loading) {
+      <div class="flex flex-column gap-2">
+        @for (s of skeletons; track s) {
+          <p-skeleton height="5.5rem" borderRadius="11px" />
+        }
+      </div>
+      <div class="flex justify-content-end">
+        <p-skeleton width="16rem" height="2rem" />
+      </div>
+    } @else if (loadError) {
+      <!-- Erro na carga: só o toast -->
+    } @else if (hasNoData) {
+      <div class="empty-state-div flex flex-column align-items-center gap-2">
+        <i class="pi pi-folder-open text-4xl text-400"></i>
+        <span class="empty-state-title">{{ 'iclass.generic.label.no-service-order-registered' | translate }}</span>
+      </div>
+    } @else if (visibleRows.length === 0) {
+      <div class="no-results-state flex flex-column align-items-center gap-2">
+        <i class="pi pi-search text-3xl text-400"></i>
+        <span class="empty-state-title">{{ 'portal.generic.results-not-found' | translate }}</span>
+      </div>
+    } @else {
+      <div class="flex flex-column gap-2">
+        @for (row of pageRows; track row.serviceOrder.id) {
+          <app-service-order-card
+            [serviceOrder]="row.serviceOrder"
+            [customer]="row.customer"
+            [address]="row.address"
+            [equipment]="row.equipment"
+            [serviceOrderType]="row.serviceOrderType"
+            [serviceOrderClass]="row.serviceOrderClass"
+            [serviceOrderSector]="row.serviceOrderSector"
+            [branch]="row.branch"
+            [closingReason]="row.closingReason"
+            [customerSegmentation]="row.customerSegmentation"
+            [equipmentType]="row.equipmentType"
+            [stockPartition]="row.stockPartition"
+            [showBranch]="showBranch"
+            [showStockPartition]="showStockPartition"
+            [serviceOrderTags]="row.serviceOrderTags"
+            [technician]="row.technician"
+            [thirdParty]="row.thirdParty"
+            [node]="row.node"
+            [environment]="row.environment"
+            [(expanded)]="expanded[row.serviceOrder.id]"
+            (open)="open($event)"
+          />
+        }
+      </div>
+
+      @if (visibleRows.length > pageSize) {
+        <div class="flex justify-content-end">
+          <p-paginator
+            [first]="first"
+            [rows]="pageSize"
+            [totalRecords]="visibleRows.length"
+            [pageLinkSize]="5"
+            styleClass="reduce-paginator-size bg-transparent"
+            (onPageChange)="pageChange($event)"
+          />
+        </div>
+      }
+    }
+  </div>
+</div>

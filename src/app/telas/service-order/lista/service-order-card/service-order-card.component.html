@@ -1,0 +1,100 @@
+<div
+  class="expandable-list-card-border service-order-card px-4 py-2"
+  [ngClass]="slaClass"
+  [class.overflow-hidden]="serviceOrder.inArchiving"
+  [class.move-left-border]="serviceOrder.inArchiving"
+>
+  <!-- Cabeçalho: código, agendamento, status, origem e Abrir -->
+  <div class="flex align-items-center gap-2">
+    <span class="t-title-sm">{{ serviceOrder.code }}</span>
+
+    @if (showScheduled) {
+      <span class="third-label">
+        {{ 'iclass.generic.label.scheduled-at' | translate: { '0': formatDate(serviceOrder.scheduledAt) } }}
+      </span>
+    }
+
+    <app-service-order-status-tag [status]="serviceOrder.status" />
+
+    @for (tag of serviceOrderTags; track tag.id) {
+      <app-service-order-tag [tag]="tag" />
+    }
+
+    <p-button
+      class="ml-auto"
+      icon="pi pi-window-maximize"
+      severity="secondary"
+      [text]="true"
+      size="small"
+      (onClick)="open.emit(serviceOrder.id)"
+    />
+  </div>
+  <div class="custom-divider service-order-card-divider my-1"></div>
+
+  <!-- Linha principal -->
+  <div class="grid grid-nogutter align-items-center">
+    <div class="col pr-3 min-w-0">
+      <div class="expandable-list-card-label m-0">{{ 'portal.generic.label.customer' | translate }}</div>
+      <div class="expandable-list-card-value ellipsis">{{ customer.name }}</div>
+    </div>
+    <div class="col pr-3 min-w-0">
+      <div class="expandable-list-card-label m-0">{{ 'iclass.generic.label.so-type' | translate }}</div>
+      <div class="expandable-list-card-value ellipsis">{{ serviceOrderType?.name ?? '--' }}</div>
+    </div>
+    <div class="col pr-3 min-w-0">
+      <div class="expandable-list-card-label m-0">{{ 'portal.generic.label.team' | translate }}</div>
+      <div class="expandable-list-card-value ellipsis">{{ technician?.name ?? '--' }}</div>
+    </div>
+    <div class="col pr-3 min-w-0">
+      <div class="expandable-list-card-label m-0">{{ 'iclass.generic.label.opening-date' | translate }}</div>
+      <div class="expandable-list-card-value">{{ formatDate(serviceOrder.openedAt) }}</div>
+    </div>
+    <div class="col-fixed p-0">
+      <p-button
+        [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'"
+        severity="secondary"
+        [text]="true"
+        size="small"
+        (onClick)="toggle()"
+      />
+    </div>
+  </div>
+
+  <!-- Detalhes -->
+  @if (expanded) {
+    <div class="div-filter mt-2 mb-2">
+      <div class="grid grid-nogutter">
+        @for (field of details; track field.label) {
+          <div class="col-2 pr-3 pb-2">
+            <div class="expandable-list-card-label m-0">{{ field.label | translate }}</div>
+            <div class="t-label-field ellipsis">{{ field.value ? (field.translate ? (field.value | translate) : field.value) : '--' }}</div>
+          </div>
+        }
+      </div>
+
+      @if (equipment) {
+        <app-service-order-equipment [equipment]="equipment" [equipmentType]="equipmentType" />
+      }
+
+      <div class="expandable-list-card-address flex align-items-center gap-2 mt-2">
+        <i class="pi pi-map-marker"></i>
+        <span>
+          <b>{{ 'iclass.generic.label.address-code' | translate }}:&nbsp;</b><i>{{ address.code }}</i> •
+          <b>{{ 'portal.generic.label.location' | translate }}:&nbsp;</b><i>{{ environment?.name ?? '--' }}</i> •
+          <b>{{ 'portal.generic.label.address' | translate }}:&nbsp;</b>
+          <i>{{ address.street }} • {{ address.neighborhood }} • {{ address.city }} • {{ address.state }} • {{ address.country }} • {{ address.zipCode }}</i>
+        </span>
+      </div>
+    </div>
+  }
+
+  <!-- Rodapé da OS arquivada: cinza de ponta a ponta (margens negativas compensam o padding do card) -->
+  @if (serviceOrder.inArchiving) {
+    <div class="surface-100 -mx-4 -mb-2 mt-2 px-4 py-2 flex align-items-center gap-2">
+      <i class="pi pi-folder"></i>
+      <span class="expandable-list-card-label m-0">
+        {{ 'iclass.generic.label.archived-at' | translate: { '0': formatDate(serviceOrder.archivedAt) } }}
+      </span>
+    </div>
+  }
+</div>

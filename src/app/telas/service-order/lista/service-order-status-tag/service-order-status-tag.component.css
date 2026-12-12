@@ -1,0 +1,31 @@
+/* Uma classe por cor (tiradas dos prints); o status escolhe a cor em STATUS_COLOR. A forma
+   (altura, raio, fonte) vem de .status-so-tag (styles.css). */
+.service-order-status-blue {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.service-order-status-green {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.service-order-status-yellow {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.service-order-status-purple {
+  background: #ede9fe;
+  color: #6d28d9;
+}
+
+.service-order-status-red {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.service-order-status-gray {
+  background: #e2e8f0;
+  color: #475569;
+}
